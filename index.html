@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心灵暖宝 | 旅行隐藏性格测试 | 发现你的旅行人格</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="hero-section">
+            <div class="hero-content">
+                <div class="logo-animation">
+                    <div class="logo-circle">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                    <div class="logo-circle outer">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                </div>
+                <h1 class="hero-title">旅行隐藏性格测试</h1>
+                <p class="hero-subtitle">探索你在旅行中的真实人格，发现未知的自己</p>
+                
+                <div class="hero-features">
+                    <div class="feature">
+                        <i class="fas fa-brain"></i>
+                        <span>基于心理学设计</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>4维性格分析</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-clock"></i>
+                        <span>5分钟完成测试</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-card">
+            <div class="card-header">
+                <h2><i class="fas fa-lock"></i> 输入邀请码开始测试</h2>
+                <p class="card-subtitle">请输入您的专属邀请码，开启旅行人格探索之旅</p>
+            </div>
+            
+            <div class="invite-form">
+                <div class="form-group">
+                    <div class="input-with-icon">
+                        <i class="fas fa-ticket-alt"></i>
+                        <input type="password" id="inviteCode" placeholder="请输入邀请码" autocomplete="off">
+                    </div>
+                    <div class="input-hint">
+                        <i class="fas fa-info-circle"></i> 邀请码区分大小写
+                    </div>
+                </div>
+                
+                <div class="error-message" id="errorMessage"></div>
+                
+                <button id="startTest" class="btn-primary btn-large">
+                    <i class="fas fa-rocket"></i> 开始探索
+                </button>
+                
+                <div class="form-footer">
+                    <p>还没有邀请码？<a href="https://www.xiaohongshu.com/user/profile/671f5878000000000b033f39?xsec_token=YB7n700r-2H6XaOHvXP_rWvjpp7Wq-ZeBEd4UOBFi8HhE%3D&xsec_source=app_share&xhsshare=&shareRedId=OD0zRjg9O0E2NzUyOTgwNjZFOTo3SzlC&apptime=1767598872&share_id=9141b4fa2bbd4ef69b59ad6c760867f5" id="requestCode" target="_blank">点击获取测试资格</a></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <h3><i class="fas fa-question-circle"></i> 测试简介</h3>
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h4>10个旅行场景</h4>
+                    <p>涵盖行李准备、交通选择、目的地探索等完整旅行流程</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h4>4种隐藏性格</h4>
+                    <p>分析你是浪漫感知者、未知挑战者、细节记录者还是氛围连接者</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>详细结果报告</h4>
+                    <p>获得个性化旅行建议和性格延伸解读</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="personality-preview">
+            <h3><i class="fas fa-star"></i> 性格类型预览</h3>
+            <div class="personality-cards">
+                <div class="personality-card type-a">
+                    <div class="personality-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h4>理想主义者</h4>
+                    <p class="personality-tag">浪漫感知者</p>
+                    <p class="personality-desc">把旅行当成"收集浪漫"的过程，在意氛围和仪式感</p>
+                </div>
+                <div class="personality-card type-b">
+                    <div class="personality-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h4>探险家</h4>
+                    <p class="personality-tag">未知挑战者</p>
+                    <p class="personality-desc">偏爱小众路线，享受征服未知的成就感</p>
+                </div>
+                <div class="personality-card type-c">
+                    <div class="personality-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h4>文艺青年</h4>
+                    <p class="personality-tag">细节记录者</p>
+                    <p class="personality-desc">偏爱老街区、慢节奏，习惯记录细碎的美好</p>
+                </div>
+                <div class="personality-card type-d">
+                    <div class="personality-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>社交达人</h4>
+                    <p class="personality-tag">氛围连接者</p>
+                    <p class="personality-desc">把旅行当成"社交场"，擅长和陌生人快速熟络</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="disclaimer">
+            <div class="disclaimer-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h4>免责声明</h4>
+            </div>
+            <p>本测试为趣味娱乐性质，仅提供旅行相关的性格启发，不构成专业心理评估。测试结果仅供参考，请勿作为专业判断依据。</p>
+        </div>
+        
+        <footer class="main-footer">
+            <div class="footer-content">
+                <p>© 2025 心灵暖宝 | 旅行隐藏性格测试 | 探索未知的自己</p>
+                <p class="shop-link">
+                    <i class="fas fa-heart"></i>
+                    <a href="https://www.xiaohongshu.com/user/profile/671f5878000000000b033f39?xsec_token=YB7n700r-2H6XaOHvXP_rWvjpp7Wq-ZeBEd4UOBFi8HhE%3D&xsec_source=app_share&xhsshare=&shareRedId=OD0zRjg9O0E2NzUyOTgwNjZFOTo3SzlC&apptime=1767598872&share_id=9141b4fa2bbd4ef69b59ad6c760867f5" target="_blank">关注我的小红书</a>
+                </p>
+            </div>
+        </footer>
+    </div>
+    
+    <div class="modal" id="requestModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-key"></i> 获取邀请码</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>本测试目前处于内测阶段，需要邀请码才能参与。</p>
+                <p>请通过以下方式获取邀请码：</p>
+                <div class="request-options">
+                    <div class="request-option">
+                        <i class="fas fa-envelope"></i>
+                        <h4>邮件申请</h4>
+                        <p>发送邮件至 test@travelpersonality.com</p>
+                    </div>
+                    <div class="request-option">
+                        <i class="fas fa-qrcode"></i>
+                        <h4>扫码获取</h4>
+                        <p>关注公众号获取邀请码</p>
+                    </div>
+                    <div class="request-option">
+                        <i class="fas fa-share-alt"></i>
+                        <h4>好友邀请</h4>
+                        <p>向已参与测试的朋友索取</p>
+                    </div>
+                </div>
+                <div class="demo-note">
+                    <i class="fas fa-lightbulb"></i>
+                    <p><strong>演示模式：</strong>本演示可使用邀请码 <code>travel2024</code></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

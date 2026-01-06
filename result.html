@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试结果 - 旅行隐藏性格深度分析</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="result-wrapper">
+            <div class="result-summary">
+                <div class="summary-header">
+                    <h1><i class="fas fa-search"></i> 旅行隐藏性格分析报告</h1>
+                    <p class="subtitle">基于您在10个旅行场景中的选择生成</p>
+                </div>
+                
+                <div class="result-badge" id="resultBadge">
+                </div>
+                
+                <div class="summary-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="dominantScore">0</div>
+                        <div class="stat-label">主导性格得分</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalQuestions">10</div>
+                        <div class="stat-label">测试题目</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="testDate">--</div>
+                        <div class="stat-label">测试日期</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-section">
+                <h2><i class="fas fa-chart-radar"></i> 性格维度雷达图</h2>
+                <div class="chart-container">
+                    <canvas id="personalityRadar"></canvas>
+                </div>
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #FF6B6B;"></span>
+                        <span class="legend-text">理想主义者</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #4ECDC4;"></span>
+                        <span class="legend-text">探险家</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #FFD166;"></span>
+                        <span class="legend-text">文艺青年</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #06D6A0;"></span>
+                        <span class="legend-text">社交达人</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="analysis-section">
+                <h2><i class="fas fa-chart-line"></i> 性格维度详细分析</h2>
+                
+                <div class="analysis-cards">
+                    <div class="analysis-card" data-type="A">
+                        <div class="analysis-header">
+                            <div class="type-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="type-info">
+                                <h3>理想主义者</h3>
+                                <div class="type-score">
+                                    <span class="score-value" id="scoreValueA">0</span>
+                                    <span class="score-max">/10</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="progressA"></div>
+                        </div>
+                        <div class="analysis-content">
+                            <p class="type-description" id="descA">浪漫感知者，注重氛围和仪式感</p>
+                            <div class="strength-indicator">
+                                <span class="strength-label">强度：</span>
+                                <span class="strength-level" id="strengthA">--</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-card" data-type="B">
+                        <div class="analysis-header">
+                            <div class="type-icon">
+                                <i class="fas fa-mountain"></i>
+                            </div>
+                            <div class="type-info">
+                                <h3>探险家</h3>
+                                <div class="type-score">
+                                    <span class="score-value" id="scoreValueB">0</span>
+                                    <span class="score-max">/10</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="progressB"></div>
+                        </div>
+                        <div class="analysis-content">
+                            <p class="type-description" id="descB">未知挑战者，热爱探索和冒险</p>
+                            <div class="strength-indicator">
+                                <span class="strength-label">强度：</span>
+                                <span class="strength-level" id="strengthB">--</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-card" data-type="C">
+                        <div class="analysis-header">
+                            <div class="type-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="type-info">
+                                <h3>文艺青年</h3>
+                                <div class="type-score">
+                                    <span class="score-value" id="scoreValueC">0</span>
+                                    <span class="score-max">/10</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="progressC"></div>
+                        </div>
+                        <div class="analysis-content">
+                            <p class="type-description" id="descC">细节记录者，关注文化和生活细节</p>
+                            <div class="strength-indicator">
+                                <span class="strength-label">强度：</span>
+                                <span class="strength-level" id="strengthC">--</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-card" data-type="D">
+                        <div class="analysis-header">
+                            <div class="type-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="type-info">
+                                <h3>社交达人</h3>
+                                <div class="type-score">
+                                    <span class="score-value" id="scoreValueD">0</span>
+                                    <span class="score-max">/10</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="progressD"></div>
+                        </div>
+                        <div class="analysis-content">
+                            <p class="type-description" id="descD">氛围连接者，擅长社交和建立联系</p>
+                            <div class="strength-indicator">
+                                <span class="strength-label">强度：</span>
+                                <span class="strength-level" id="strengthD">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="interpretation-section">
+                <h2><i class="fas fa-graduation-cap"></i> 性格深度解读</h2>
+                
+                <div class="interpretation-tabs">
+                    <div class="tab-nav">
+                        <button class="tab-link active" data-tab="travel">旅行表现</button>
+                        <button class="tab-link" data-tab="life">性格延伸</button>
+                        <button class="tab-link" data-tab="strength">核心优势</button>
+                        <button class="tab-link" data-tab="suggestion">旅行建议</button>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="travel-tab">
+                            <div class="tab-content-inner" id="travelContent">
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="life-tab">
+                            <div class="tab-content-inner" id="lifeContent">
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="strength-tab">
+                            <div class="tab-content-inner" id="strengthContent">
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="suggestion-tab">
+                            <div class="tab-content-inner" id="suggestionContent">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recommendation-section">
+                <h2><i class="fas fa-map-marked-alt"></i> 个性化旅行推荐</h2>
+                
+                <div class="recommendation-cards">
+                    <div class="recommendation-card">
+                        <div class="rec-icon">
+                            <i class="fas fa-plane"></i>
+                        </div>
+                        <h4>推荐目的地</h4>
+                        <p class="rec-content" id="destinations">--</p>
+                    </div>
+                    <div class="recommendation-card">
+                        <div class="rec-icon">
+                            <i class="fas fa-hiking"></i>
+                        </div>
+                        <h4>旅行活动</h4>
+                        <p class="rec-content" id="activities">--</p>
+                    </div>
+                    <div class="recommendation-card">
+                        <div class="rec-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h4>旅行风格</h4>
+                        <p class="rec-content" id="travelStyle">--</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-section">
+                <div class="share-box">
+                    <h3><i class="fas fa-share-alt"></i> 分享你的旅行人格</h3>
+                    <p>和朋友们一起探索你们的旅行性格，发现更多旅行灵感！</p>
+                    <div class="share-buttons">
+                        <button class="share-btn copy" id="copyResult">
+                            <i class="fas fa-copy"></i> 复制结果
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="retakeTest" class="btn-primary btn-large">
+                        <i class="fas fa-redo"></i> 重新测试
+                    </button>
+                </div>
+            </div>
+            
+            <div class="disclaimer result-disclaimer">
+                <div class="disclaimer-header">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h4>测试说明</h4>
+                </div>
+                <p>本测试基于趣味心理学原理设计，通过分析您在典型旅行场景中的选择偏好，揭示潜在的旅行性格倾向。测试结果仅供娱乐参考，不构成专业心理评估。每个人的性格都是复杂多维的，请勿将结果作为自我定义的唯一标准。</p>
+                <div class="disclaimer-footer">
+                    <p><i class="fas fa-calendar-alt"></i> 测试有效期：长期有效</p>
+                    <p><i class="fas fa-user-shield"></i> 隐私保护：您的测试数据不会被保存</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
